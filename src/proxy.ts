@@ -46,3 +46,8 @@ export async function proxy(request: NextRequest) {
 
   return NextResponse.next({ request: { headers: headers } });
 }
+
+export const config = {
+  // Skip file routes to allow larger uploads
+  matcher: ["/((?!api/media/).*)"],
+};
