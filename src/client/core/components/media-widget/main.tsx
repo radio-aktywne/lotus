@@ -6,7 +6,7 @@ import {
   useQueryClient,
   useSuspenseQuery,
 } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { startTransition, useCallback, useMemo, useState } from "react";
 
 import type { MediaWidgetInput, MediaWidgetState } from "./types";
 
@@ -111,7 +111,12 @@ export function MediaWidget({ limit, order }: MediaWidgetInput) {
 
       notifications.success({ message: msg({ message: "Media deleted" }) });
     },
-    [mediaDeleteMutation.mutateAsync, notifications],
+    [
+      mediaDeleteMutation.mutateAsync,
+      notifications.error,
+      notifications.success,
+      notifications.warning,
+    ],
   );
 
   const handleDisplayEdit = useCallback(
@@ -146,14 +151,18 @@ export function MediaWidget({ limit, order }: MediaWidgetInput) {
           }),
         );
 
-      setPage(newPage);
+      startTransition(() => {
+        setPage(newPage);
+      });
     },
     [limit, maxPage, mediaListInput, queryClient],
   );
 
   const handleDisplayQueryChange = useCallback((query: string) => {
-    setQuery(query || undefined);
-    setPage(1);
+    startTransition(() => {
+      setQuery(query || undefined);
+      setPage(1);
+    });
   }, []);
 
   const handleDisplayUpload = useCallback(() => {
@@ -313,6 +322,7 @@ export function MediaWidget({ limit, order }: MediaWidgetInput) {
     case "display":
       return (
         <DisplayMediaWidget
+          count={mediaListQuery.data.count}
           limit={limit}
           media={mediaListQuery.data.media}
           onDelete={handleDisplayDelete}
@@ -322,7 +332,6 @@ export function MediaWidget({ limit, order }: MediaWidgetInput) {
           onUpload={handleDisplayUpload}
           page={page}
           query={query}
-          total={mediaListQuery.data.count}
         />
       );
     case "edit":

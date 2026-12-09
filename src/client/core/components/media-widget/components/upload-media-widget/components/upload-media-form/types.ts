@@ -57,11 +57,14 @@ export type UploadMediaFormOnSubmit = UseFormOnSubmit<
   z.output<UploadMediaFormOutputSchema>
 >;
 
+export type UploadMediaFormOnCancel = () => void;
+
 export type UploadMediaFormInput = (HasRequiredKeys<
   z.output<UploadMediaFormInputSchema>
 > extends true
   ? { initialValues: UploadMediaFormInitialValues }
   : { initialValues?: UploadMediaFormInitialValues }) & {
+  onCancel?: UploadMediaFormOnCancel;
   onError?: UploadMediaFormOnError;
   onSubmit: UploadMediaFormOnSubmit;
 };

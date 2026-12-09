@@ -13,10 +13,9 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/(root)/(playlists)/(master)/(detail)/playlists/[id]/edit/page.tsx:42
-#: src/app/(root)/(playlists)/(master)/(detail)/playlists/[id]/page.tsx:42
-msgid "{playlistName} • lotus"
-msgstr "{playlistName} • lotus"
+#: src/app/(root)/(main)/playlists/[id]/page.tsx:42
+msgid "{name} • Playlists"
+msgstr "{name} • Playlisty"
 
 #: src/common/routing/constants.ts:5
 msgid "/"
@@ -38,85 +37,100 @@ msgstr "/playlisty/[id]/edytuj"
 msgid "/playlists/new"
 msgstr "/playlisty/nowa"
 
-#: src/isomorphic/identity/components/identity-widget/main.tsx:59
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:29
+msgid "Access denied"
+msgstr "Brak dostępu"
+
+#: src/isomorphic/identity/components/identity-widget/main.tsx:53
 msgid "Account"
 msgstr "Konto"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:87
-#: src/client/core/components/list-playlists-widget/main.tsx:97
+#: src/isomorphic/identity/components/identity-widget/main.tsx:56
+msgid "All apps"
+msgstr "Wszystkie aplikacje"
+
+#: src/client/core/components/edit-playlist-widget/main.tsx:86
+#: src/client/core/components/list-playlists-widget/main.tsx:106
 #: src/client/core/components/media-widget/main.tsx:107
-#: src/client/core/components/media-widget/main.tsx:215
-#: src/client/core/components/media-widget/main.tsx:273
-#: src/client/core/components/media-widget/main.tsx:295
-#: src/client/core/components/new-playlist-widget/main.tsx:75
+#: src/client/core/components/media-widget/main.tsx:224
+#: src/client/core/components/media-widget/main.tsx:282
+#: src/client/core/components/media-widget/main.tsx:304
+#: src/client/core/components/new-playlist-widget/main.tsx:74
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:79
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:134
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:174
-#: src/client/core/components/playlist-widget/main.tsx:79
-#: src/client/core/components/playlist-widget/main.tsx:108
-#: src/client/example/components/example-widget/main.tsx:50
+#: src/client/core/components/playlist-widget/main.tsx:84
+#: src/client/core/components/playlist-widget/main.tsx:125
+#: src/client/example/components/example-widget/main.tsx:51
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:24
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
-
-#: src/isomorphic/identity/components/identity-widget/main.tsx:54
-msgid "Apps"
-msgstr "Aplikacje"
-
-#: src/client/core/components/edit-playlist-widget/main.tsx:127
-#: src/client/core/components/media-widget/components/edit-media-widget/main.tsx:63
-#: src/client/core/components/media-widget/components/upload-media-widget/main.tsx:55
-#: src/client/core/components/new-playlist-widget/main.tsx:110
-#: src/client/core/components/playlist-widget/main.tsx:179
-msgid "Back"
-msgstr "Cofnij"
 
 #: src/app/(root)/layout.tsx:39
 msgid "Broadcast playlists app 💽"
 msgstr "Broadcast playlists app 💽"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:79
-#: src/client/core/components/media-widget/main.tsx:207
-#: src/client/core/components/media-widget/main.tsx:265
-#: src/client/core/components/new-playlist-widget/main.tsx:67
+#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:35
+#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:35
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:36
+#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:35
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/client/core/components/edit-playlist-widget/main.tsx:78
+#: src/client/core/components/media-widget/main.tsx:216
+#: src/client/core/components/media-widget/main.tsx:274
+#: src/client/core/components/new-playlist-widget/main.tsx:66
 msgid "Conflicting input"
 msgstr "Konfliktujące dane"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:211
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:46
+#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:38
 msgid "Create"
 msgstr "Utwórz"
 
-#: src/client/core/components/new-playlist-widget/main.tsx:99
-msgid "Create playlist"
-msgstr "Utwórz playlistę"
-
-#: src/app/(root)/(playlists)/(master)/(detail)/playlists/new/page.tsx:21
-msgid "Create playlist • lotus"
-msgstr "Utwórz playlistę • lotus"
-
-#: src/client/core/components/playlist-widget/main.tsx:170
+#: src/client/core/components/list-playlists-widget/components/playlist-item/main.tsx:36
+#: src/client/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:51
+#: src/client/core/components/playlist-widget/main.tsx:183
 msgid "Delete"
 msgstr "Usuń"
 
-#: src/client/core/components/playlist-widget/main.tsx:163
+#: src/client/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:50
+#: src/client/core/components/playlist-widget/components/binding-item/main.tsx:70
+msgid "Download"
+msgstr "Pobierz"
+
+#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:27
+msgid "Drag media here to add it"
+msgstr "Przeciągnij tu utwór, aby go dodać"
+
+#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:25
+msgid "Drop to add it"
+msgstr "Upuść, aby dodać"
+
+#: src/client/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:49
+#: src/client/core/components/playlist-widget/main.tsx:174
 msgid "Edit"
 msgstr "Edytuj"
 
-#: src/client/core/components/media-widget/components/edit-media-widget/main.tsx:49
+#: src/app/(root)/(main)/playlists/[id]/edit/page.tsx:42
+msgid "Edit • {name} • Playlists"
+msgstr "Edytuj • {name} • Playlisty"
+
+#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:43
 msgid "Edit media"
 msgstr "Edytuj utwór"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:112
+#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:43
 msgid "Edit playlist"
 msgstr "Edytuj playlistę"
 
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:35
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:36
+#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:50
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:51
 msgid "Enter media name"
 msgstr "Wprowadź nazwę utworu"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:35
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:35
+#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:50
+#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:50
 msgid "Enter playlist name"
 msgstr "Wprowadź nazwę playlisty"
 
@@ -124,14 +138,29 @@ msgstr "Wprowadź nazwę playlisty"
 msgid "Enter some value"
 msgstr "Wprowadź jakąś wartość"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:40
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:22
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:17
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:20
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:23
 msgid "Error"
 msgstr "Błąd"
 
-#: src/app/(root)/(playlists)/(master)/(detail)/error.tsx:11
+#: src/app/(root)/(main)/error.tsx:11
 #: src/app/(root)/error.tsx:11
-msgid "Error • lotus"
-msgstr "Błąd • lotus"
+msgid "Error • Playlists"
+msgstr "Błąd • Playlisty"
+
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:18
+msgid "Error 403"
+msgstr "Błąd 403"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:19
+msgid "Error 404"
+msgstr "Błąd 404"
+
+#: src/client/example/components/example-widget/main.tsx:71
+msgid "Example"
+msgstr "Przykład"
 
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:125
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:165
@@ -142,52 +171,52 @@ msgstr "Nie udało się dodać utworu do playlisty, spróbuj ponownie"
 msgid "Failed to change media position, try again"
 msgstr "Nie udało się zmienić pozycji utworu, spróbuj ponownie"
 
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:47
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:59
 msgid "File"
 msgstr "Plik"
 
-#: src/client/core/components/media-widget/main.tsx:238
+#: src/client/core/components/media-widget/main.tsx:247
 msgid "File is required"
 msgstr "Plik jest wymagany"
 
 #: src/app/(root)/forbidden.tsx:10
-msgid "Forbidden • lotus"
-msgstr "Brak dostępu • lotus"
+msgid "Forbidden • Playlists"
+msgstr "Brak dostępu • Playlisty"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:51
-msgid "Info"
-msgstr "Informacja"
+#: src/client/example/components/example-widget/main.tsx:73
+msgid "Form"
+msgstr "Formularz"
 
-#: src/client/core/components/media-widget/main.tsx:291
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:35
+msgid "Home page"
+msgstr "Strona główna"
+
+#: src/client/core/components/media-widget/main.tsx:300
 msgid "Invalid file"
 msgstr "Nieprawidłowy plik"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:67
-#: src/client/core/components/edit-playlist-widget/main.tsx:106
-#: src/client/core/components/media-widget/components/edit-media-widget/main.tsx:43
-#: src/client/core/components/media-widget/components/upload-media-widget/main.tsx:39
-#: src/client/core/components/media-widget/main.tsx:186
-#: src/client/core/components/media-widget/main.tsx:237
-#: src/client/core/components/media-widget/main.tsx:252
-#: src/client/core/components/media-widget/main.tsx:290
-#: src/client/core/components/new-playlist-widget/main.tsx:55
-#: src/client/core/components/new-playlist-widget/main.tsx:93
-#: src/client/example/components/example-widget/main.tsx:39
-#: src/client/example/components/example-widget/main.tsx:60
+#: src/client/core/components/edit-playlist-widget/main.tsx:66
+#: src/client/core/components/edit-playlist-widget/main.tsx:105
+#: src/client/core/components/media-widget/components/edit-media-widget/main.tsx:40
+#: src/client/core/components/media-widget/components/upload-media-widget/main.tsx:36
+#: src/client/core/components/media-widget/main.tsx:195
+#: src/client/core/components/media-widget/main.tsx:246
+#: src/client/core/components/media-widget/main.tsx:261
+#: src/client/core/components/media-widget/main.tsx:299
+#: src/client/core/components/new-playlist-widget/main.tsx:54
+#: src/client/core/components/new-playlist-widget/main.tsx:92
+#: src/client/example/components/example-widget/main.tsx:40
+#: src/client/example/components/example-widget/main.tsx:61
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane"
 
-#: src/isomorphic/identity/components/identity-widget/main.tsx:65
+#: src/isomorphic/identity/components/identity-widget/main.tsx:60
 msgid "Logout"
 msgstr "Wyloguj się"
 
-#: src/app/(root)/layout.tsx:45
-msgid "lotus"
-msgstr "lotus"
-
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:41
-msgid "Media"
-msgstr "Utwory"
+#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:56
+msgid "Media · {count}"
+msgstr "Utwory · {count}"
 
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:140
 #: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:180
@@ -198,7 +227,7 @@ msgstr "Dodano utwór do playlisty"
 msgid "Media already deleted"
 msgstr "Utwór jest już usunięty"
 
-#: src/client/core/components/playlist-widget/main.tsx:102
+#: src/client/core/components/playlist-widget/main.tsx:119
 msgid "Media already removed"
 msgstr "Utwór jest już usunięty"
 
@@ -206,7 +235,7 @@ msgstr "Utwór jest już usunięty"
 msgid "Media deleted"
 msgstr "Usunięto utwór"
 
-#: src/client/core/components/media-widget/main.tsx:198
+#: src/client/core/components/media-widget/main.tsx:207
 msgid "Media no longer exists"
 msgstr "Utwór już nie istnieje"
 
@@ -214,99 +243,136 @@ msgstr "Utwór już nie istnieje"
 msgid "Media position changed"
 msgstr "Zmieniono pozycję utworu"
 
-#: src/client/core/components/playlist-widget/main.tsx:113
+#: src/client/core/components/playlist-widget/main.tsx:130
 msgid "Media removed"
 msgstr "Usunięto utwór"
 
-#: src/client/core/components/media-widget/main.tsx:178
+#: src/client/core/components/media-widget/main.tsx:187
 msgid "Media updated"
 msgstr "Zaktualizowano utwór"
 
-#: src/client/core/components/media-widget/main.tsx:300
+#: src/client/core/components/media-widget/main.tsx:309
 msgid "Media uploaded"
 msgstr "Przesłano utwór"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:33
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:33
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:34
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:33
+#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:48
+#: src/client/core/components/list-playlists-widget/main.tsx:213
+#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:75
+#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:48
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:49
+#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:48
+#: src/client/core/components/playlist-widget/main.tsx:201
 msgid "Name"
 msgstr "Nazwa"
 
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:52
-#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:35
+#: src/client/core/components/list-playlists-widget/main.tsx:176
+#: src/client/core/components/new-playlist-widget/main.tsx:102
+msgid "New playlist"
+msgstr "Nowa playlista"
+
+#: src/app/(root)/(main)/playlists/new/page.tsx:21
+msgid "New playlist • Playlists"
+msgstr "Nowa playlista • Playlisty"
+
+#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:68
+#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:30
 msgid "No media"
 msgstr "Brak utworów"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:192
+#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:64
+msgid "No media match the search"
+msgstr "Żaden utwór nie pasuje do wyszukiwania"
+
+#: src/client/core/components/list-playlists-widget/main.tsx:206
 msgid "No playlists"
 msgstr "Brak playlist"
 
-#: src/app/(root)/(playlists)/(master)/(detail)/not-found.tsx:15
-#: src/app/(root)/not-found.tsx:15
-msgid "Not Found • lotus"
-msgstr "Nie znaleziono • lotus"
+#: src/client/core/components/list-playlists-widget/main.tsx:202
+msgid "No playlists match the search"
+msgstr "Żadna playlista nie pasuje do wyszukiwania"
 
-#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:15
+#: src/app/(root)/(main)/not-found.tsx:15
+#: src/app/(root)/not-found.tsx:15
+msgid "Not Found • Playlists"
+msgstr "Nie znaleziono • Playlisty"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:30
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:91
-#: src/client/core/components/playlist-widget/main.tsx:71
+#: src/client/core/components/edit-playlist-widget/main.tsx:115
+#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:43
+#: src/client/core/components/playlist-widget/main.tsx:187
+msgid "Playlist"
+msgstr "Playlista"
+
+#: src/client/core/components/playlist-widget/main.tsx:192
+msgid "Playlist · {count}"
+msgstr "Playlista · {count}"
+
+#: src/client/core/components/list-playlists-widget/main.tsx:100
+#: src/client/core/components/playlist-widget/main.tsx:76
 msgid "Playlist already deleted"
 msgstr "Playlista jest już usunięta"
 
-#: src/client/core/components/new-playlist-widget/main.tsx:46
+#: src/client/core/components/new-playlist-widget/main.tsx:45
 msgid "Playlist created"
 msgstr "Utworzono playlistę"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:102
-#: src/client/core/components/playlist-widget/main.tsx:84
+#: src/client/core/components/list-playlists-widget/main.tsx:111
+#: src/client/core/components/playlist-widget/main.tsx:89
 msgid "Playlist deleted"
 msgstr "Usunięto playlistę"
 
-#: src/app/(root)/(playlists)/(master)/(detail)/playlists/[id]/not-found.view.tsx:8
+#: src/app/(root)/(main)/playlists/[id]/not-found.view.tsx:8
 msgid "Playlist not found"
 msgstr "Nie znaleziono playlisty"
 
-#: src/app/(root)/(playlists)/(master)/(detail)/playlists/[id]/not-found.tsx:15
-msgid "Playlist not found • lotus"
-msgstr "Nie znaleziono playlisty • lotus"
+#: src/app/(root)/(main)/playlists/[id]/not-found.tsx:15
+msgid "Playlist not found • Playlists"
+msgstr "Nie znaleziono playlisty • Playlisty"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:58
+#: src/client/core/components/edit-playlist-widget/main.tsx:57
 msgid "Playlist updated"
 msgstr "Zaktualizowano playlistę"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:181
+#: src/app/(root)/(main)/playlists/page.tsx:21
+#: src/app/(root)/layout.tsx:45
+#: src/client/core/components/list-playlists-widget/main.tsx:179
+#: src/client/core/components/playlist-widget/main.tsx:166
 msgid "Playlists"
 msgstr "Playlisty"
 
-#: src/app/(root)/(playlists)/(master)/(detail)/playlists/page.tsx:21
-msgid "Playlists • lotus"
-msgstr "Playlisty • lotus"
+#: src/client/core/components/list-playlists-widget/main.tsx:194
+msgid "Playlists · {count}"
+msgstr "Playlisty · {count}"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:25
+#: src/client/core/components/playlist-widget/components/binding-item/main.tsx:72
+msgid "Remove from playlist"
+msgstr "Usuń z playlisty"
+
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:32
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:46
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:46
+#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:38
+#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:38
 msgid "Save"
 msgstr "Zapisz"
 
-#: src/client/core/components/media-widget/components/display-media-widget/components/controls/main.tsx:30
+#: src/client/core/components/media-widget/components/display-media-widget/components/search-filter/main.tsx:24
 msgid "Search media"
 msgstr "Szukaj utworów"
 
-#: src/client/core/components/list-playlists-widget/components/controls/main.tsx:31
+#: src/client/core/components/list-playlists-widget/components/search-filter/main.tsx:24
 msgid "Search playlists"
 msgstr "Szukaj playlist"
 
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:49
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:61
 msgid "Select media file"
 msgstr "Wybierz plik utworu"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:16
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:27
 msgid "Something went wrong"
 msgstr "Coś poszło nie tak"
 
@@ -314,28 +380,24 @@ msgstr "Coś poszło nie tak"
 msgid "Submit"
 msgstr "Wyślij"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:62
-msgid "Success"
-msgstr "Sukces"
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:27
+msgid "This page doesn't exist"
+msgstr "Ta strona nie istnieje"
 
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:68
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:60
+#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:45
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:39
 msgid "Upload"
 msgstr "Prześlij"
 
-#: src/client/core/components/media-widget/components/upload-media-widget/main.tsx:45
+#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:44
 msgid "Upload media"
 msgstr "Prześlij utwór"
-
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:73
-msgid "Warning"
-msgstr "Ostrzeżenie"
 
 #: src/server/orpc/vars/procedures/vars/example/vars/validate/main.ts:29
 msgid "Why did the chicken cross the road? To get to the other side."
 msgstr "Dlaczego kura przeszła przez ulicę? Żeby dostać się na drugą stronę."
 
-#: src/isomorphic/access/components/forbidden-widget/main.tsx:16
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:26
 msgid "You are not allowed to access this page"
 msgstr "Nie masz dostępu do tej strony"
 

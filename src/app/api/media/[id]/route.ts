@@ -27,6 +27,7 @@ export async function GET(
     data: mediaIdContentDownloadData,
     response: mediaIdContentDownloadResponse,
   } = await state.current.apis.pelican.mediaIdContentDownload({
+    parseAs: "stream",
     path: { id: pathParameters.id },
   });
 

@@ -162,7 +162,7 @@ tasks:
       - flake.lock
       - "*.nix"
       - lingui.config.ts
-      - next.config.ts
+      - next.config.mts
       - package-lock.json
       - package.json
       - postcss.config.mjs

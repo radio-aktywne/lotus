@@ -5,7 +5,7 @@ export const constants = {
     error: "ra-red",
     info: "ra-blue",
     success: "ra-green",
-    warning: "ra-yellow",
+    warning: "ra-orange",
   },
   icons: {
     error: <TbX size="1em" />,

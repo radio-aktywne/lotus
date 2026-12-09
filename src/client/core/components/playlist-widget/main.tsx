@@ -3,10 +3,11 @@
 import type { SetNonNullableDeep, SetRequiredDeep } from "type-fest";
 
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Title } from "@mantine/core";
-import { List } from "@radio-aktywne/ui";
+import { Button, Table, useMantineTheme } from "@mantine/core";
+import { PageHeader, Panel } from "@radio-aktywne/ui";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { TbArrowLeft, TbPencil, TbTrash } from "react-icons/tb";
 import { useDeepCompareMemo } from "use-deep-compare";
 
 import type { PlaylistWidgetInput } from "./types";
@@ -22,10 +23,13 @@ import { EmptyNotice } from "./components/empty-notice";
 import { MoveMonitor } from "./components/move-monitor";
 
 export function PlaylistWidget({ id, order }: PlaylistWidgetInput) {
+  const [deleting, setDeleting] = useState(false);
+
   const { router } = useLocalizedRouter();
 
   const { localization } = useLocalization();
   const { notifications } = useNotifications();
+  const theme = useMantineTheme();
 
   const playlistsGetInput = useMemo(
     () => ({
@@ -92,6 +96,18 @@ export function PlaylistWidget({ id, order }: PlaylistWidgetInput) {
     router,
   ]);
 
+  const handleDeleteClick = useCallback(async () => {
+    if (deleting) return;
+
+    setDeleting(true);
+
+    try {
+      await handleDeletePlaylist();
+    } finally {
+      setDeleting(false);
+    }
+  }, [deleting, handleDeletePlaylist]);
+
   const handleDeleteBinding = useCallback(
     async (id: string) => {
       try {
@@ -126,6 +142,7 @@ export function PlaylistWidget({ id, order }: PlaylistWidgetInput) {
   >;
 
   const bindings = playlist.bindings;
+  const count = bindings.length;
   const bindingsIds = bindings.map((binding) => binding.id);
 
   const deleteBindingHandlers = useDeepCompareMemo(
@@ -136,49 +153,70 @@ export function PlaylistWidget({ id, order }: PlaylistWidgetInput) {
   return (
     <>
       <MoveMonitor playlist={playlist} />
-      <Stack h="100%" w="100%">
-        <Title ta="center">{playlist.name}</Title>
-        {bindings.length === 0 ? (
+      <PageHeader
+        actions={
+          <>
+            <Button
+              component={LocalizedLink}
+              href="/playlists"
+              leftSection={<TbArrowLeft />}
+              variant="outline"
+            >
+              {localization.localize(msg({ message: "Playlists" }))}
+            </Button>
+            <Button
+              component={LocalizedLink}
+              href={`/playlists/${playlist.id}/edit`}
+              leftSection={<TbPencil />}
+              variant="outline"
+            >
+              {localization.localize(msg({ message: "Edit" }))}
+            </Button>
+            <Button
+              color={theme.other.colors.error}
+              leftSection={<TbTrash />}
+              loading={deleting}
+              onClick={handleDeleteClick}
+              variant="outline"
+            >
+              {localization.localize(msg({ message: "Delete" }))}
+            </Button>
+          </>
+        }
+        description={localization.localize(msg({ message: "Playlist" }))}
+        title={playlist.name}
+      />
+      <Panel
+        color="ra-green"
+        title={localization.localize(msg({ message: `Playlist · ${count}` }))}
+      >
+        {count === 0 ? (
           <EmptyNotice />
         ) : (
-          <List style={{ overflowY: "auto" }}>
-            {bindings.map((binding, index) => (
-              <BindingItem
-                binding={binding}
-                index={index}
-                key={binding.id}
-                onDelete={deleteBindingHandlers[index]}
-                position={order === "asc" ? index + 1 : bindings.length - index}
-                total={bindings.length}
-              />
-            ))}
-          </List>
+          <Table>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>
+                  {localization.localize(msg({ message: "Name" }))}
+                </Table.Th>
+                <Table.Th />
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {bindings.map((binding, index) => (
+                <BindingItem
+                  binding={binding}
+                  index={index}
+                  key={binding.id}
+                  onDelete={deleteBindingHandlers[index]}
+                  position={order === "asc" ? index + 1 : count - index}
+                  total={count}
+                />
+              ))}
+            </Table.Tbody>
+          </Table>
         )}
-        <Button
-          component={LocalizedLink}
-          href={`/playlists/${playlist.id}/edit`}
-          mt="auto"
-          style={{ flexShrink: 0 }}
-        >
-          {localization.localize(msg({ message: "Edit" }))}
-        </Button>
-        <Button
-          color="ra-red"
-          onClick={handleDeletePlaylist}
-          style={{ flexShrink: 0 }}
-        >
-          {localization.localize(msg({ message: "Delete" }))}
-        </Button>
-        <Button
-          color="gray"
-          component={LocalizedLink}
-          href="/playlists"
-          style={{ flexShrink: 0 }}
-          variant="default"
-        >
-          {localization.localize(msg({ message: "Back" }))}
-        </Button>
-      </Stack>
+      </Panel>
     </>
   );
 }

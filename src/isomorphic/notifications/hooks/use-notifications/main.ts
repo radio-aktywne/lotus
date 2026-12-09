@@ -1,4 +1,3 @@
-import { msg } from "@lingui/core/macro";
 import {
   notifications as mantineNotifications,
   useNotifications as useMantineNotifications,
@@ -37,9 +36,8 @@ export function useNotifications({}: UseNotificationsInput = {}): UseNotificatio
         ...options,
         color: constants.colors.error,
         icon: constants.icons.error,
-        title: localization.localize(msg({ message: "Error" })),
       }),
-    [localization.localize, show],
+    [show],
   );
 
   const info = useCallback(
@@ -48,9 +46,8 @@ export function useNotifications({}: UseNotificationsInput = {}): UseNotificatio
         ...options,
         color: constants.colors.info,
         icon: constants.icons.info,
-        title: localization.localize(msg({ message: "Info" })),
       }),
-    [localization.localize, show],
+    [show],
   );
 
   const success = useCallback(
@@ -59,9 +56,8 @@ export function useNotifications({}: UseNotificationsInput = {}): UseNotificatio
         ...options,
         color: constants.colors.success,
         icon: constants.icons.success,
-        title: localization.localize(msg({ message: "Success" })),
       }),
-    [localization.localize, show],
+    [show],
   );
 
   const warning = useCallback(
@@ -70,9 +66,8 @@ export function useNotifications({}: UseNotificationsInput = {}): UseNotificatio
         ...options,
         color: constants.colors.warning,
         icon: constants.icons.warning,
-        title: localization.localize(msg({ message: "Warning" })),
       }),
-    [localization.localize, show],
+    [show],
   );
 
   const update = useCallback(

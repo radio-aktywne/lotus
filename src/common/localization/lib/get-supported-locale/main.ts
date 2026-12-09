@@ -3,10 +3,10 @@ import type {
   GetSupportedLocaleOutput,
 } from "./types";
 
-import { commonLocalizationConstants } from "../../constants";
 import { checkSupport, getLocalesWithFallbacks } from "./utils";
 
 export function getSupportedLocale({
+  fallback,
   locales,
 }: GetSupportedLocaleInput): GetSupportedLocaleOutput {
   for (const locale of getLocalesWithFallbacks(locales)) {
@@ -16,5 +16,5 @@ export function getSupportedLocale({
     }
   }
 
-  return { locale: commonLocalizationConstants.locales.default };
+  return { locale: fallback };
 }

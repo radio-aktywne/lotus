@@ -1,15 +1,17 @@
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Text, Title } from "@mantine/core";
-import { List } from "@radio-aktywne/ui";
+import { Button, EmptyState, Group, Pagination, Table } from "@mantine/core";
+import { Panel } from "@radio-aktywne/ui";
+import { TbUpload } from "react-icons/tb";
 import { useDeepCompareMemo } from "use-deep-compare";
 
 import type { DisplayMediaWidgetInput } from "./types";
 
 import { useLocalization } from "../../../../../../isomorphic/localization/hooks/use-localization";
-import { Controls } from "./components/controls";
 import { MediaItem } from "./components/media-item";
+import { SearchFilter } from "./components/search-filter";
 
 export function DisplayMediaWidget({
+  count,
   limit,
   media,
   onDelete,
@@ -19,11 +21,11 @@ export function DisplayMediaWidget({
   onUpload,
   page,
   query,
-  total,
 }: DisplayMediaWidgetInput) {
   const { localization } = useLocalization();
 
-  const mediaIds = media.map((m) => m.id);
+  const mediaIds = media.map((media) => media.id);
+  const pages = Math.ceil(count / limit);
 
   const deleteHandlers = useDeepCompareMemo(
     () => mediaIds.map((id) => async () => await onDelete?.(id)),
@@ -36,37 +38,56 @@ export function DisplayMediaWidget({
   );
 
   return (
-    <Stack h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Media" }))}
-      </Title>
-      <Controls
-        onPageChange={onPageChange}
-        onQueryChange={onQueryChange}
-        page={page}
-        pages={Math.ceil(total / limit)}
-        query={query}
-      />
-      {total === 0 ? (
-        <Text py="sm" size="xs" ta="center">
-          {localization.localize(msg({ message: "No media" }))}
-        </Text>
+    <Panel
+      actions={
+        <Button leftSection={<TbUpload />} onClick={onUpload} variant="outline">
+          {localization.localize(msg({ message: "Upload" }))}
+        </Button>
+      }
+      color="ra-green"
+      footer={
+        pages > 1 && (
+          <Group justify="center">
+            <Pagination onChange={onPageChange} total={pages} value={page} />
+          </Group>
+        )
+      }
+      title={localization.localize(msg({ message: `Media · ${count}` }))}
+      tools={<SearchFilter onQueryChange={onQueryChange} query={query} />}
+    >
+      {count === 0 ? (
+        <EmptyState
+          description={
+            query
+              ? localization.localize(
+                  msg({ message: "No media match the search" }),
+                )
+              : undefined
+          }
+          title={localization.localize(msg({ message: "No media" }))}
+        />
       ) : (
-        <List style={{ overflowY: "auto" }}>
-          {media.map((m, index) => (
-            <MediaItem
-              index={index}
-              key={m.id}
-              media={m}
-              onDelete={deleteHandlers[index]}
-              onEdit={editHandlers[index]}
-            />
-          ))}
-        </List>
+        <Table>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>
+                {localization.localize(msg({ message: "Name" }))}
+              </Table.Th>
+              <Table.Th />
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {media.map((media, index) => (
+              <MediaItem
+                key={media.id}
+                media={media}
+                onDelete={deleteHandlers[index]}
+                onEdit={editHandlers[index]}
+              />
+            ))}
+          </Table.Tbody>
+        </Table>
       )}
-      <Button mt="auto" onClick={onUpload} style={{ flexShrink: 0 }}>
-        {localization.localize(msg({ message: "Upload" }))}
-      </Button>
-    </Stack>
+    </Panel>
   );
 }

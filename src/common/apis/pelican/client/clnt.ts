@@ -62,10 +62,7 @@ export const createClient = (config: Config = {}): Client => {
     }
 
     if (opts.requestValidator) {
-      await opts.requestValidator({
-        ...opts,
-        headers: Object.fromEntries(opts.headers.entries()),
-      });
+      await opts.requestValidator(opts);
     }
 
     if (opts.body !== undefined && opts.bodySerializer) {

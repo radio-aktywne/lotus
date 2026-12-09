@@ -1,7 +1,7 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Title } from "@mantine/core";
+import { PageHeader } from "@radio-aktywne/ui";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 
@@ -11,7 +11,6 @@ import { getValidationIssue } from "../../../../common/orpc/lib/get-validation-i
 import { isOrpcDefinedError } from "../../../../common/orpc/lib/is-orpc-defined-error";
 import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../isomorphic/notifications/hooks/use-notifications";
-import { LocalizedLink } from "../../../../isomorphic/routing/components/localized-link";
 import { useLocalizedRouter } from "../../../../isomorphic/routing/hooks/use-localized-router";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
 import {
@@ -106,26 +105,22 @@ export function EditPlaylistWidget({ id }: EditPlaylistWidgetInput) {
     notifications.error({ message: msg({ message: "Invalid input" }) });
   }, [notifications.error]);
 
+  const handleCancel = useCallback(() => {
+    router.push(`/playlists/${playlistsGetQuery.data.id}`);
+  }, [playlistsGetQuery.data.id, router]);
+
   return (
-    <Stack h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Edit playlist" }))}
-      </Title>
+    <>
+      <PageHeader
+        description={localization.localize(msg({ message: "Playlist" }))}
+        title={playlistsGetQuery.data.name}
+      />
       <EditPlaylistForm
         initialValues={initialValues}
+        onCancel={handleCancel}
         onError={handleError}
         onSubmit={handleSave}
       />
-      <Button
-        color="gray"
-        component={LocalizedLink}
-        disabled={saving}
-        href={`/playlists/${playlistsGetQuery.data.id}`}
-        style={{ flexShrink: 0 }}
-        variant="default"
-      >
-        {localization.localize(msg({ message: "Back" }))}
-      </Button>
-    </Stack>
+    </>
   );
 }

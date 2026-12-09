@@ -1,6 +1,6 @@
 import { msg } from "@lingui/core/macro";
-import { Button, TextInput } from "@mantine/core";
-import { isString } from "es-toolkit/predicate";
+import { Button, Group, Stack, TextInput } from "@mantine/core";
+import { Panel } from "@radio-aktywne/ui";
 
 import type { CreatePlaylistFormInput } from "./types";
 
@@ -10,6 +10,7 @@ import { Schemas } from "./schemas";
 
 export function CreatePlaylistForm({
   initialValues,
+  onCancel,
   onError,
   onSubmit,
 }: CreatePlaylistFormInput) {
@@ -24,27 +25,33 @@ export function CreatePlaylistForm({
   });
 
   return (
-    <form onSubmit={handleFormSubmit} style={{ display: "contents" }}>
-      <TextInput
-        errorProps={{
-          title: [form.getInputProps("name").error].find(isString),
-        }}
-        key={form.key("name")}
-        label={localization.localize(msg({ message: "Name" }))}
-        placeholder={localization.localize(
-          msg({ message: "Enter playlist name" }),
-        )}
-        required={true}
-        {...form.getInputProps("name")}
-      />
-      <Button
-        loading={submitting}
-        mt="auto"
-        style={{ flexShrink: 0 }}
-        type="submit"
-      >
-        {localization.localize(msg({ message: "Create" }))}
-      </Button>
-    </form>
+    <Panel
+      color="ra-green"
+      component="form"
+      footer={
+        <Group justify="flex-end">
+          <Button disabled={submitting} onClick={onCancel} variant="outline">
+            {localization.localize(msg({ message: "Cancel" }))}
+          </Button>
+          <Button loading={submitting} type="submit">
+            {localization.localize(msg({ message: "Create" }))}
+          </Button>
+        </Group>
+      }
+      onSubmit={handleFormSubmit}
+      title={localization.localize(msg({ message: "Playlist" }))}
+    >
+      <Stack p="md">
+        <TextInput
+          key={form.key("name")}
+          label={localization.localize(msg({ message: "Name" }))}
+          placeholder={localization.localize(
+            msg({ message: "Enter playlist name" }),
+          )}
+          required={true}
+          {...form.getInputProps("name")}
+        />
+      </Stack>
+    </Panel>
   );
 }

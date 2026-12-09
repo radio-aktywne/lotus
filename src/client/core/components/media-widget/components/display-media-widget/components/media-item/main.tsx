@@ -1,17 +1,30 @@
-import { ActionIcon, Box, Group, Text, UnstyledButton } from "@mantine/core";
+import { msg } from "@lingui/core/macro";
+import {
+  ActionIcon,
+  Box,
+  Group,
+  Paper,
+  Table,
+  Text,
+  Tooltip,
+  useMantineTheme,
+} from "@mantine/core";
 import { useElementSize } from "@mantine/hooks";
-import { ListItem } from "@radio-aktywne/ui";
 import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
-import { MdDelete, MdDownload, MdDragIndicator } from "react-icons/md";
+import { TbDownload, TbGripVertical, TbPencil, TbTrash } from "react-icons/tb";
 import slugify from "slugify";
 
 import type { MediaItemInput } from "./types";
 
+import { useLocalization } from "../../../../../../../../isomorphic/localization/hooks/use-localization";
 import { useDrag } from "../../../../../../../drag-and-drop/hooks/use-drag";
 
-export function MediaItem({ index, media, onDelete, onEdit }: MediaItemInput) {
+export function MediaItem({ media, onDelete, onEdit }: MediaItemInput) {
   const [deleting, setDeleting] = useState(false);
+
+  const { localization } = useLocalization();
+  const theme = useMantineTheme();
 
   const { ref: itemSizeRef, width: itemWidth } = useElementSize();
 
@@ -33,64 +46,67 @@ export function MediaItem({ index, media, onDelete, onEdit }: MediaItemInput) {
     }
   }, [deleting, onDelete]);
 
+  const editLabel = localization.localize(msg({ message: "Edit" }));
+  const downloadLabel = localization.localize(msg({ message: "Download" }));
+  const deleteLabel = localization.localize(msg({ message: "Delete" }));
+
   return (
     <>
-      <Box pos="relative" ref={itemSizeRef}>
-        <ListItem>
-          <Group gap="xs">
+      <Table.Tr ref={itemSizeRef}>
+        <Table.Td>
+          <Group gap="xs" wrap="nowrap">
             <Box
               display="contents"
               ref={handleDragRef}
               style={{ cursor: "grab" }}
             >
-              <MdDragIndicator size="1em" />
+              <TbGripVertical />
             </Box>
-            <UnstyledButton onClick={onEdit}>
-              <Text fw="bold" size="xs">
-                {media.name}
-              </Text>
-            </UnstyledButton>
+            <Text fw="bold" inherit={true} lineClamp={1}>
+              {media.name}
+            </Text>
           </Group>
-          <ActionIcon
-            bd="none"
-            color="ra-blue"
-            component="a"
-            download={slugify(media.name)}
-            href={`/api/media/${media.id}`}
-            size="auto"
-            variant="transparent"
-          >
-            <MdDownload size="1em" />
-          </ActionIcon>
-          <ActionIcon
-            bd="none"
-            color="ra-red"
-            disabled={deleting || dragState.dragging}
-            onClick={handleDelete}
-            size="auto"
-            variant="transparent"
-          >
-            <MdDelete size="1em" />
-          </ActionIcon>
-        </ListItem>
-      </Box>
+        </Table.Td>
+        <Table.Td>
+          <Group gap={0} justify="flex-end" wrap="nowrap">
+            <Tooltip label={editLabel}>
+              <ActionIcon aria-label={editLabel} onClick={onEdit}>
+                <TbPencil />
+              </ActionIcon>
+            </Tooltip>
+            <Tooltip label={downloadLabel}>
+              <ActionIcon
+                aria-label={downloadLabel}
+                component="a"
+                download={slugify(media.name)}
+                href={`/api/media/${media.id}`}
+              >
+                <TbDownload />
+              </ActionIcon>
+            </Tooltip>
+            <Tooltip label={deleteLabel}>
+              <ActionIcon
+                aria-label={deleteLabel}
+                color={theme.other.colors.error}
+                disabled={deleting || dragState.dragging}
+                onClick={handleDelete}
+              >
+                <TbTrash />
+              </ActionIcon>
+            </Tooltip>
+          </Group>
+        </Table.Td>
+      </Table.Tr>
       {dragPreview &&
         createPortal(
-          <ListItem
-            bg={
-              index % 2 === 0
-                ? "var(--mantine-color-default-alternative)"
-                : "var(--mantine-color-default)"
-            }
-            w={itemWidth}
-          >
-            <Group gap="xs">
-              <MdDragIndicator size="1em" />
-              <Text fw="bold" size="xs">
+          <Paper px="md" py="xs" w={itemWidth}>
+            <Group gap="xs" wrap="nowrap">
+              <TbGripVertical />
+              <Text fw="bold" lineClamp={1} size="sm">
                 {media.name}
               </Text>
             </Group>
-          </ListItem>,
+          </Paper>,
           dragPreview,
         )}
     </>
