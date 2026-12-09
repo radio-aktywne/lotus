@@ -1,5 +1,3 @@
-import type { UnionToTuple } from "type-fest";
-
 import dayjs from "dayjs";
 import enDayjsData from "dayjs/locale/en";
 import plDayjsData from "dayjs/locale/pl";
@@ -27,7 +25,6 @@ export const commonLocalizationConstants = {
         zod: plZodDataLoader(),
       },
     } satisfies { [Locale in SupportedLocale]: LocaleData },
-    default: "en" satisfies SupportedLocale,
-    supported: ["en", "pl"] satisfies UnionToTuple<SupportedLocale>,
+    supported: ["en", "pl"] satisfies SupportedLocale[],
   },
 } as const;

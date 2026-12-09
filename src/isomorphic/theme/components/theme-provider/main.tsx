@@ -5,9 +5,9 @@ import type { DayOfWeek } from "@mantine/dates";
 import { createTheme, MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.layer.css";
 import { DatesProvider } from "@mantine/dates";
-import "@mantine/dates/styles.css";
+import "@mantine/dates/styles.layer.css";
 import "@mantine/notifications/styles.layer.css";
-import { theme } from "@radio-aktywne/ui";
+import { resolveCssVariables, theme } from "@radio-aktywne/ui";
 import "@radio-aktywne/ui/styles.css";
 import { useMemo } from "react";
 import { useDeepCompareMemo } from "use-deep-compare";
@@ -48,6 +48,7 @@ export function ThemeProvider({
   return (
     <MantineProvider
       colorSchemeManager={colorSchemeManager}
+      cssVariablesResolver={resolveCssVariables}
       defaultColorScheme={colorScheme}
       theme={resolvedTheme}
     >

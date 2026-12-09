@@ -1,13 +1,24 @@
-import { ActionIcon, Box, Divider, Group, Text } from "@mantine/core";
+import { msg } from "@lingui/core/macro";
+import {
+  ActionIcon,
+  Box,
+  Divider,
+  Group,
+  Paper,
+  Table,
+  Text,
+  Tooltip,
+  useMantineTheme,
+} from "@mantine/core";
 import { useElementSize, useMergedRef } from "@mantine/hooks";
-import { ListItem } from "@radio-aktywne/ui";
 import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
-import { MdClose, MdDownload, MdDragIndicator } from "react-icons/md";
+import { TbDownload, TbGripVertical, TbX } from "react-icons/tb";
 import slugify from "slugify";
 
 import type { BindingItemInput } from "./types";
 
+import { useLocalization } from "../../../../../../isomorphic/localization/hooks/use-localization";
 import { useDrag } from "../../../../../drag-and-drop/hooks/use-drag";
 import { useDrop } from "../../../../../drag-and-drop/hooks/use-drop";
 
@@ -19,6 +30,9 @@ export function BindingItem({
   total,
 }: BindingItemInput) {
   const [deleting, setDeleting] = useState(false);
+
+  const { localization } = useLocalization();
+  const theme = useMantineTheme();
 
   const { ref: itemSizeRef, width: itemWidth } = useElementSize();
 
@@ -33,7 +47,7 @@ export function BindingItem({
     [],
   );
 
-  const { ref: itemDropRef, state: dropState } = useDrop<HTMLDivElement>({
+  const { ref: itemDropRef, state: dropState } = useDrop<HTMLTableRowElement>({
     accept: acceptDrop,
     data: binding,
     type: "binding",
@@ -53,94 +67,97 @@ export function BindingItem({
     }
   }, [deleting, onDelete]);
 
+  const downloadLabel = localization.localize(msg({ message: "Download" }));
+  const removeLabel = localization.localize(
+    msg({ message: "Remove from playlist" }),
+  );
+
   return (
     <>
-      <Box pos="relative" ref={itemRef}>
-        {dropState.draggingOver && dropState.edge === "top" && (
-          <Divider
-            color="var(--mantine-primary-color-filled)"
-            pos="absolute"
-            size="md"
-            style={{
-              transform: index === 0 ? undefined : "translateY(-50%)",
-              zIndex: 1,
-            }}
-            top={0}
-            w="100%"
-          />
-        )}
-        <ListItem>
-          <Group gap="xs" opacity={dragState.dragging ? 0.25 : 1}>
+      <Table.Tr pos="relative" ref={itemRef}>
+        <Table.Td>
+          {dropState.draggingOver && dropState.edge === "top" && (
+            <Divider
+              color="var(--mantine-primary-color-filled)"
+              left={0}
+              pos="absolute"
+              size="md"
+              style={{
+                transform: index === 0 ? undefined : "translateY(-50%)",
+                zIndex: 1,
+              }}
+              top={0}
+              w="100%"
+            />
+          )}
+          <Group gap="xs" opacity={dragState.dragging ? 0.25 : 1} wrap="nowrap">
             <Box
               display="contents"
               ref={handleDragRef}
               style={{ cursor: "grab" }}
             >
-              <MdDragIndicator size="1em" />
+              <TbGripVertical />
             </Box>
-            <Text c="dimmed" fw="bold" size="xs">
-              {position}.
+            <Text c="dimmed" inherit={true}>
+              {position}
             </Text>
-            <Text fw="bold" size="xs">
+            <Text fw="bold" inherit={true} lineClamp={1}>
               {binding.media.name}
             </Text>
           </Group>
-          <ActionIcon
-            bd="none"
-            color="ra-blue"
-            component="a"
-            download={slugify(binding.media.name)}
-            href={`/api/media/${binding.media.id}`}
-            size="auto"
-            variant="transparent"
-          >
-            <MdDownload size="1em" />
-          </ActionIcon>
-          <ActionIcon
-            bd="none"
-            color="ra-red"
-            disabled={deleting || dragState.dragging}
-            onClick={handleDelete}
-            size="auto"
-            variant="transparent"
-          >
-            <MdClose size="1em" />
-          </ActionIcon>
-        </ListItem>
-        {dropState.draggingOver && dropState.edge === "bottom" && (
-          <Divider
-            bottom={0}
-            color="var(--mantine-primary-color-filled)"
-            pos="absolute"
-            size="md"
-            style={{
-              transform: index === total - 1 ? undefined : "translateY(50%)",
-              zIndex: 1,
-            }}
-            w="100%"
-          />
-        )}
-      </Box>
+          {dropState.draggingOver && dropState.edge === "bottom" && (
+            <Divider
+              bottom={0}
+              color="var(--mantine-primary-color-filled)"
+              left={0}
+              pos="absolute"
+              size="md"
+              style={{
+                transform: index === total - 1 ? undefined : "translateY(50%)",
+                zIndex: 1,
+              }}
+              w="100%"
+            />
+          )}
+        </Table.Td>
+        <Table.Td>
+          <Group gap={0} justify="flex-end" wrap="nowrap">
+            <Tooltip label={downloadLabel}>
+              <ActionIcon
+                aria-label={downloadLabel}
+                component="a"
+                download={slugify(binding.media.name)}
+                href={`/api/media/${binding.media.id}`}
+              >
+                <TbDownload />
+              </ActionIcon>
+            </Tooltip>
+            <Tooltip label={removeLabel}>
+              <ActionIcon
+                aria-label={removeLabel}
+                color={theme.other.colors.error}
+                disabled={deleting || dragState.dragging}
+                onClick={handleDelete}
+              >
+                <TbX />
+              </ActionIcon>
+            </Tooltip>
+          </Group>
+        </Table.Td>
+      </Table.Tr>
       {dragPreview &&
         createPortal(
-          <ListItem
-            bg={
-              index % 2 === 0
-                ? "var(--mantine-color-default-alternative)"
-                : "var(--mantine-color-default)"
-            }
-            w={itemWidth}
-          >
-            <Group gap="xs">
-              <MdDragIndicator size="1em" />
-              <Text c="dimmed" fw="bold" size="xs">
-                {position}.
+          <Paper px="md" py="xs" w={itemWidth}>
+            <Group gap="xs" wrap="nowrap">
+              <TbGripVertical />
+              <Text c="dimmed" size="sm">
+                {position}
               </Text>
-              <Text fw="bold" size="xs">
+              <Text fw="bold" lineClamp={1} size="sm">
                 {binding.media.name}
               </Text>
             </Group>
-          </ListItem>,
+          </Paper>,
           dragPreview,
         )}
     </>

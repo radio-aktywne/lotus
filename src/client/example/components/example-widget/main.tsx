@@ -1,7 +1,8 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Stack, Title } from "@mantine/core";
+import { Group } from "@mantine/core";
+import { PageHeader, Panel } from "@radio-aktywne/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback } from "react";
 
@@ -61,11 +62,19 @@ export function ExampleWidget({}: ExampleWidgetInput) {
   }, [notifications.error]);
 
   return (
-    <Stack gap="xl" w="90%">
-      <Title ta="center">
-        {dayjs.unix(timestamp).locale(localization.locale).format("LLLL")}
-      </Title>
-      <ExampleForm onError={handleError} onSubmit={handleSubmit} />
-    </Stack>
+    <>
+      <PageHeader
+        description={dayjs
+          .unix(timestamp)
+          .locale(localization.locale)
+          .format("LLLL")}
+        title={localization.localize(msg({ message: "Example" }))}
+      />
+      <Panel title={localization.localize(msg({ message: "Form" }))}>
+        <Group align="flex-start" m="auto" p="md" wrap="nowrap">
+          <ExampleForm onError={handleError} onSubmit={handleSubmit} />
+        </Group>
+      </Panel>
+    </>
   );
 }

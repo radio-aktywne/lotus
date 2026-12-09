@@ -1,6 +1,6 @@
 import { msg } from "@lingui/core/macro";
-import { Button, FileInput, TextInput } from "@mantine/core";
-import { isString } from "es-toolkit/predicate";
+import { Button, FileInput, Group, Stack, TextInput } from "@mantine/core";
+import { Panel } from "@radio-aktywne/ui";
 
 import type { UploadMediaFormInput } from "./types";
 
@@ -11,6 +11,7 @@ import { Schemas } from "./schemas";
 
 export function UploadMediaForm({
   initialValues,
+  onCancel,
   onError,
   onSubmit,
 }: UploadMediaFormInput) {
@@ -25,40 +26,43 @@ export function UploadMediaForm({
   });
 
   return (
-    <form onSubmit={handleFormSubmit} style={{ display: "contents" }}>
-      <TextInput
-        errorProps={{
-          title: [form.getInputProps("name").error].find(isString),
-        }}
-        key={form.key("name")}
-        label={localization.localize(msg({ message: "Name" }))}
-        placeholder={localization.localize(
-          msg({ message: "Enter media name" }),
-        )}
-        required={true}
-        {...form.getInputProps("name")}
-      />
-      <FileInput
-        accept={constants.file.types.join(",")}
-        errorProps={{
-          title: [form.getInputProps("file").error].find(isString),
-        }}
-        key={form.key("file")}
-        label={localization.localize(msg({ message: "File" }))}
-        placeholder={localization.localize(
-          msg({ message: "Select media file" }),
-        )}
-        required={true}
-        {...form.getInputProps("file")}
-      />
-      <Button
-        loading={submitting}
-        mt="auto"
-        style={{ flexShrink: 0 }}
-        type="submit"
-      >
-        {localization.localize(msg({ message: "Upload" }))}
-      </Button>
-    </form>
+    <Panel
+      color="ra-green"
+      component="form"
+      footer={
+        <Group justify="flex-end">
+          <Button disabled={submitting} onClick={onCancel} variant="outline">
+            {localization.localize(msg({ message: "Cancel" }))}
+          </Button>
+          <Button loading={submitting} type="submit">
+            {localization.localize(msg({ message: "Upload" }))}
+          </Button>
+        </Group>
+      }
+      onSubmit={handleFormSubmit}
+      title={localization.localize(msg({ message: "Upload media" }))}
+    >
+      <Stack p="md">
+        <TextInput
+          key={form.key("name")}
+          label={localization.localize(msg({ message: "Name" }))}
+          placeholder={localization.localize(
+            msg({ message: "Enter media name" }),
+          )}
+          required={true}
+          {...form.getInputProps("name")}
+        />
+        <FileInput
+          accept={constants.file.types.join(",")}
+          key={form.key("file")}
+          label={localization.localize(msg({ message: "File" }))}
+          placeholder={localization.localize(
+            msg({ message: "Select media file" }),
+          )}
+          required={true}
+          {...form.getInputProps("file")}
+        />
+      </Stack>
+    </Panel>
   );
 }

@@ -2013,7 +2013,7 @@ export const ZMediaIdContentHeaddownloadPath = z.object({
 export const ZMediaIdContentUploadBody = z.unknown();
 
 export const ZMediaIdContentUploadHeaders = z.object({
-  "content-type": z.union([UploadRequestTypeSchema, z.string()]),
+  "Content-Type": z.union([UploadRequestTypeSchema, z.string()]),
 });
 
 export const ZMediaIdContentUploadPath = z.object({

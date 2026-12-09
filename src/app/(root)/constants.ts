@@ -7,6 +7,6 @@ export const constants = {
       name: uiConstants.theme.primaryColor,
       shade: uiConstants.theme.primaryShade,
     },
-    scheme: "dark",
+    scheme: "light",
   },
 } as const;

@@ -1,6 +1,7 @@
 import type { SupportedLocale } from "../../types";
 
 export type GetSupportedLocaleInput = {
+  fallback: SupportedLocale;
   locales: string[];
 };
 

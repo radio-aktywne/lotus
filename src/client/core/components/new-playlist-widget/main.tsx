@@ -1,7 +1,7 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Title } from "@mantine/core";
+import { PageHeader } from "@radio-aktywne/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
@@ -11,7 +11,6 @@ import { getValidationIssue } from "../../../../common/orpc/lib/get-validation-i
 import { isOrpcDefinedError } from "../../../../common/orpc/lib/is-orpc-defined-error";
 import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../isomorphic/notifications/hooks/use-notifications";
-import { LocalizedLink } from "../../../../isomorphic/routing/components/localized-link";
 import { useLocalizedRouter } from "../../../../isomorphic/routing/hooks/use-localized-router";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
 import {
@@ -93,22 +92,20 @@ export function NewPlaylistWidget({}: NewPlaylistWidgetInput) {
     notifications.error({ message: msg({ message: "Invalid input" }) });
   }, [notifications.error]);
 
+  const handleCancel = useCallback(() => {
+    router.push("/playlists");
+  }, [router]);
+
   return (
-    <Stack h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Create playlist" }))}
-      </Title>
-      <CreatePlaylistForm onError={handleError} onSubmit={handleCreate} />
-      <Button
-        color="gray"
-        component={LocalizedLink}
-        disabled={creating}
-        href="/playlists"
-        style={{ flexShrink: 0 }}
-        variant="default"
-      >
-        {localization.localize(msg({ message: "Back" }))}
-      </Button>
-    </Stack>
+    <>
+      <PageHeader
+        title={localization.localize(msg({ message: "New playlist" }))}
+      />
+      <CreatePlaylistForm
+        onCancel={handleCancel}
+        onError={handleError}
+        onSubmit={handleCreate}
+      />
+    </>
   );
 }

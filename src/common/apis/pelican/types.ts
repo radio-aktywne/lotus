@@ -2670,7 +2670,7 @@ export type MediaIdContentDownloadResponses = {
   /**
    * Stream Response
    */
-  200: ReadableStream;
+  200: Blob | File | ReadableStream;
 };
 
 export type MediaIdContentDownloadResponse =
@@ -2725,7 +2725,7 @@ export type MediaIdContentHeaddownloadResponses = {
 };
 
 export type MediaIdContentUploadRequest = {
-  body: ReadableStream;
+  body: Blob | File | ReadableStream;
   headers: {
     /**
      * UploadRequestType

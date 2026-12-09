@@ -57,11 +57,14 @@ export type EditMediaFormOnSubmit = UseFormOnSubmit<
   z.output<EditMediaFormOutputSchema>
 >;
 
+export type EditMediaFormOnCancel = () => void;
+
 export type EditMediaFormInput = (HasRequiredKeys<
   z.output<EditMediaFormInputSchema>
 > extends true
   ? { initialValues: EditMediaFormInitialValues }
   : { initialValues?: EditMediaFormInitialValues }) & {
+  onCancel?: EditMediaFormOnCancel;
   onError?: EditMediaFormOnError;
   onSubmit: EditMediaFormOnSubmit;
 };

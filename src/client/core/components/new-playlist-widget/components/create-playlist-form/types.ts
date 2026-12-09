@@ -57,11 +57,14 @@ export type CreatePlaylistFormOnSubmit = UseFormOnSubmit<
   z.output<CreatePlaylistFormOutputSchema>
 >;
 
+export type CreatePlaylistFormOnCancel = () => void;
+
 export type CreatePlaylistFormInput = (HasRequiredKeys<
   z.output<CreatePlaylistFormInputSchema>
 > extends true
   ? { initialValues: CreatePlaylistFormInitialValues }
   : { initialValues?: CreatePlaylistFormInitialValues }) & {
+  onCancel?: CreatePlaylistFormOnCancel;
   onError?: CreatePlaylistFormOnError;
   onSubmit: CreatePlaylistFormOnSubmit;
 };

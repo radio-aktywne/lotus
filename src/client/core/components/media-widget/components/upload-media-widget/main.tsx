@@ -1,5 +1,4 @@
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Title } from "@mantine/core";
 import { useCallback, useState } from "react";
 
 import type {
@@ -7,7 +6,6 @@ import type {
   UploadMediaWidgetUploadInput,
 } from "./types";
 
-import { useLocalization } from "../../../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../../../isomorphic/notifications/hooks/use-notifications";
 import { UploadMediaForm } from "./components/upload-media-form";
 
@@ -17,7 +15,6 @@ export function UploadMediaWidget({
 }: UploadMediaWidgetInput) {
   const [uploading, setUploading] = useState(false);
 
-  const { localization } = useLocalization();
   const { notifications } = useNotifications();
 
   const handleUpload = useCallback(
@@ -40,20 +37,10 @@ export function UploadMediaWidget({
   }, [notifications.error]);
 
   return (
-    <Stack h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Upload media" }))}
-      </Title>
-      <UploadMediaForm onError={handleError} onSubmit={handleUpload} />
-      <Button
-        color="gray"
-        disabled={uploading}
-        onClick={onBack}
-        style={{ flexShrink: 0 }}
-        variant="default"
-      >
-        {localization.localize(msg({ message: "Back" }))}
-      </Button>
-    </Stack>
+    <UploadMediaForm
+      onCancel={onBack}
+      onError={handleError}
+      onSubmit={handleUpload}
+    />
   );
 }

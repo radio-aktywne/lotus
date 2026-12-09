@@ -1,5 +1,3 @@
 import type { LoaderProps } from "@mantine/core";
 
-export type LoadingWidgetInput = {
-  type?: LoaderProps["type"];
-};
+export type LoadingWidgetInput = LoaderProps;

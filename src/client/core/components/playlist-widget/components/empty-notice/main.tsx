@@ -1,6 +1,5 @@
 import { msg } from "@lingui/core/macro";
-import { Text } from "@mantine/core";
-import { Center } from "@radio-aktywne/ui";
+import { Box, EmptyState } from "@mantine/core";
 import { useCallback } from "react";
 
 import type { EmptyNoticeInput } from "./types";
@@ -19,21 +18,17 @@ export function EmptyNotice({}: EmptyNoticeInput) {
   });
 
   return (
-    <Center
-      py="xs"
-      ref={dropRef}
-      style={{
-        borderColor: dropState.draggingOver
-          ? "var(--mantine-primary-color-filled)"
-          : "transparent",
-        borderStyle: "dashed",
-        height: "auto",
-        overflow: "unset",
-      }}
-    >
-      <Text size="xs">
-        {localization.localize(msg({ message: "No media" }))}
-      </Text>
-    </Center>
+    <Box display="flex" h="100%" ref={dropRef}>
+      <EmptyState
+        description={
+          dropState.draggingOver
+            ? localization.localize(msg({ message: "Drop to add it" }))
+            : localization.localize(
+                msg({ message: "Drag media here to add it" }),
+              )
+        }
+        title={localization.localize(msg({ message: "No media" }))}
+      />
+    </Box>
   );
 }

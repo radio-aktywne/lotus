@@ -1,19 +1,25 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Text, Title } from "@mantine/core";
-import { List } from "@radio-aktywne/ui";
+import { Button, EmptyState, Group, Pagination, Table } from "@mantine/core";
+import { PageHeader, Panel } from "@radio-aktywne/ui";
 import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
 } from "@tanstack/react-query";
-import { useSearchParams } from "next/navigation";
+import { omitBy } from "es-toolkit/object";
+import { isUndefined } from "es-toolkit/predicate";
 import { useCallback, useEffect, useMemo } from "react";
+import { TbPlus } from "react-icons/tb";
 import { useDeepCompareMemo } from "use-deep-compare";
 
-import type { ListPlaylistsWidgetInput } from "./types";
+import type {
+  ListPlaylistsWidgetInput,
+  ListPlaylistsWidgetQuery,
+} from "./types";
 
+import { createUrl } from "../../../../common/generic/lib/create-url";
 import { isOrpcDefinedError } from "../../../../common/orpc/lib/is-orpc-defined-error";
 import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../isomorphic/notifications/hooks/use-notifications";
@@ -21,8 +27,8 @@ import { LocalizedLink } from "../../../../isomorphic/routing/components/localiz
 import { useDelocalizedPathname } from "../../../../isomorphic/routing/hooks/use-delocalized-pathname";
 import { useLocalizedRouter } from "../../../../isomorphic/routing/hooks/use-localized-router";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
-import { Controls } from "./components/controls";
 import { PlaylistItem } from "./components/playlist-item";
+import { SearchFilter } from "./components/search-filter";
 
 export function ListPlaylistsWidget({
   limit,
@@ -32,7 +38,6 @@ export function ListPlaylistsWidget({
 }: ListPlaylistsWidgetInput) {
   const { router } = useLocalizedRouter();
   const { pathname: path } = useDelocalizedPathname();
-  const queryParameters = useSearchParams();
 
   const { localization } = useLocalization();
   const { notifications } = useNotifications();
@@ -69,17 +74,20 @@ export function ListPlaylistsWidget({
     }),
   );
 
-  const maxPage = Math.max(1, Math.ceil(playlistsListQuery.data.count / limit));
+  const pages = Math.max(1, Math.ceil(playlistsListQuery.data.count / limit));
+
+  const navigate = useCallback(
+    (query: ListPlaylistsWidgetQuery) => {
+      router.push(
+        createUrl({ path: path, query: omitBy(query, isUndefined) }).url,
+      );
+    },
+    [path, router],
+  );
 
   useEffect(() => {
-    if (page > maxPage) {
-      const newQueryParameters = new URLSearchParams(queryParameters);
-      newQueryParameters.set("page", `${maxPage}`);
-
-      const queryString = newQueryParameters.toString();
-      router.push(path + (queryString ? `?${queryString}` : ""));
-    }
-  }, [maxPage, page, path, queryParameters, router]);
+    if (page > pages) navigate({ page: pages, query: query });
+  }, [navigate, page, pages, query]);
 
   const handleDelete = useCallback(
     async (id: string) => {
@@ -111,7 +119,7 @@ export function ListPlaylistsWidget({
 
   const handlePageChange = useCallback(
     (page: number) => {
-      const newPage = Math.max(1, Math.min(page, maxPage));
+      const newPage = Math.max(1, Math.min(page, pages));
 
       if (newPage > 1)
         void queryClient.prefetchQuery(
@@ -123,7 +131,7 @@ export function ListPlaylistsWidget({
           }),
         );
 
-      if (newPage < maxPage)
+      if (newPage < pages)
         void queryClient.prefetchQuery(
           orpcClientSideQueryClient.core.playlists.list.queryOptions({
             input: {
@@ -133,40 +141,19 @@ export function ListPlaylistsWidget({
           }),
         );
 
-      const newQueryParameters = new URLSearchParams(queryParameters);
-      newQueryParameters.set("page", `${newPage}`);
-
-      const queryString = newQueryParameters.toString();
-      router.push(path + (queryString ? `?${queryString}` : ""));
+      navigate({ page: newPage, query: query });
     },
-    [
-      limit,
-      maxPage,
-      path,
-      playlistsListInput,
-      queryClient,
-      queryParameters,
-      router,
-    ],
+    [limit, navigate, pages, playlistsListInput, query, queryClient],
   );
 
   const handleQueryChange = useCallback(
     (query: string) => {
-      const newQueryParameters = new URLSearchParams(queryParameters);
-      newQueryParameters.delete("page");
-
-      if (query) {
-        newQueryParameters.set("query", query);
-      } else {
-        newQueryParameters.delete("query");
-      }
-
-      const queryString = newQueryParameters.toString();
-      router.push(path + (queryString ? `?${queryString}` : ""));
+      navigate({ query: query || undefined });
     },
-    [path, queryParameters, router],
+    [navigate],
   );
 
+  const count = playlistsListQuery.data.count;
   const playlists = playlistsListQuery.data.playlists;
   const playlistsIds = playlists.map((playlist) => playlist.id);
 
@@ -176,40 +163,69 @@ export function ListPlaylistsWidget({
   );
 
   return (
-    <Stack h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Playlists" }))}
-      </Title>
-      <Controls
-        onPageChange={handlePageChange}
-        onQueryChange={handleQueryChange}
-        page={page}
-        pages={maxPage}
-        query={query}
+    <>
+      <PageHeader
+        actions={
+          <Button
+            color="ra-green"
+            component={LocalizedLink}
+            href="/playlists/new"
+            leftSection={<TbPlus />}
+          >
+            {localization.localize(msg({ message: "New playlist" }))}
+          </Button>
+        }
+        title={localization.localize(msg({ message: "Playlists" }))}
       />
-      {playlistsListQuery.data.count === 0 ? (
-        <Text py="sm" size="xs" ta="center">
-          {localization.localize(msg({ message: "No playlists" }))}
-        </Text>
-      ) : (
-        <List style={{ overflowY: "auto" }}>
-          {playlists.map((playlist, index) => (
-            <PlaylistItem
-              key={playlist.id}
-              onDelete={deleteHandlers[index]}
-              playlist={playlist}
-            />
-          ))}
-        </List>
-      )}
-      <Button
-        component={LocalizedLink}
-        href="/playlists/new"
-        mt="auto"
-        style={{ flexShrink: 0 }}
+      <Panel
+        color="ra-green"
+        footer={
+          pages > 1 && (
+            <Group justify="center">
+              <Pagination
+                onChange={handlePageChange}
+                total={pages}
+                value={page}
+              />
+            </Group>
+          )
+        }
+        title={localization.localize(msg({ message: `Playlists · ${count}` }))}
+        tools={<SearchFilter onQueryChange={handleQueryChange} query={query} />}
       >
-        {localization.localize(msg({ message: "Create" }))}
-      </Button>
-    </Stack>
+        {count === 0 ? (
+          <EmptyState
+            description={
+              query
+                ? localization.localize(
+                    msg({ message: "No playlists match the search" }),
+                  )
+                : undefined
+            }
+            title={localization.localize(msg({ message: "No playlists" }))}
+          />
+        ) : (
+          <Table>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>
+                  {localization.localize(msg({ message: "Name" }))}
+                </Table.Th>
+                <Table.Th />
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {playlists.map((playlist, index) => (
+                <PlaylistItem
+                  key={playlist.id}
+                  onDelete={deleteHandlers[index]}
+                  playlist={playlist}
+                />
+              ))}
+            </Table.Tbody>
+          </Table>
+        )}
+      </Panel>
+    </>
   );
 }

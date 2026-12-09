@@ -2,6 +2,7 @@ import type { LocaleMiddlewareOutputContext } from "./types";
 
 import { getAcceptedLocales } from "../../../../../common/localization/lib/get-accepted-locales";
 import { getSupportedLocale } from "../../../../../common/localization/lib/get-supported-locale";
+import { state } from "../../../../state/vars/state";
 import { headersMiddleware } from "../headers";
 import { userMiddleware } from "../user";
 import { isExecuted } from "./utils";
@@ -25,7 +26,10 @@ export const localeMiddleware = headersMiddleware
     const { locales: accepted } = getAcceptedLocales({ headers: headers });
 
     const locales = preferred ? [preferred, ...accepted] : accepted;
-    const { locale } = getSupportedLocale({ locales: locales });
+    const { locale } = getSupportedLocale({
+      fallback: state.current.config.localization.locales.default,
+      locales: locales,
+    });
 
     return next({
       context: {

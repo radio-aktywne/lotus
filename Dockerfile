@@ -91,7 +91,7 @@ COPY --from=build /build/public/ public/
 # Copy package files
 COPY --from=build /build/package.json /build/package-lock.json ./
 # Copy Next.js config
-COPY --from=build /build/next.config.ts ./
+COPY --from=build /build/next.config.mts ./
 
 # Setup main entrypoint
 COPY scripts/entrypoint.sh scripts/entrypoint.sh

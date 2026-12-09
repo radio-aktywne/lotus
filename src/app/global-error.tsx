@@ -10,7 +10,7 @@ function getDescription({}: ErrorMetadataUtilityInput = {}) {
 }
 
 function getTitle({}: ErrorMetadataUtilityInput = {}) {
-  return "Error • lotus";
+  return "Error • Playlists";
 }
 
 export default function GlobalError({ reset }: ErrorInput) {
