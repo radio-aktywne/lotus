@@ -16,6 +16,9 @@ export default {
     // Enable authentication and authorization interrupts
     authInterrupts: true,
 
+    // Disable optimistic routing
+    optimisticRouting: false,
+
     // Optimize import from Mantine packages
     optimizePackageImports: [
       "@mantine/core",

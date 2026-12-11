@@ -4,8 +4,8 @@ import { forbidden, notFound } from "next/navigation";
 import type { PageViewInput } from "../../../../types";
 import type { Schemas } from "./schemas";
 
-import { PlaylistWidget } from "../../../../../client/core/components/playlist-widget";
 import { isOrpcDefinedError } from "../../../../../common/orpc/lib/is-orpc-defined-error";
+import { PlaylistWidget } from "../../../../../isomorphic/core/components/playlist-widget";
 import { orpcServerSideQueryClient } from "../../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../../server/query/lib/get-query-client";
 

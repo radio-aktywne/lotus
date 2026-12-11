@@ -49,20 +49,20 @@ msgstr "Account"
 msgid "All apps"
 msgstr "All apps"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:86
-#: src/client/core/components/list-playlists-widget/main.tsx:106
-#: src/client/core/components/media-widget/main.tsx:107
-#: src/client/core/components/media-widget/main.tsx:224
-#: src/client/core/components/media-widget/main.tsx:282
-#: src/client/core/components/media-widget/main.tsx:304
-#: src/client/core/components/new-playlist-widget/main.tsx:74
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:79
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:134
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:174
-#: src/client/core/components/playlist-widget/main.tsx:84
-#: src/client/core/components/playlist-widget/main.tsx:125
 #: src/client/example/components/example-widget/main.tsx:51
+#: src/isomorphic/core/components/edit-playlist-widget/main.tsx:86
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:24
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:105
+#: src/isomorphic/core/components/media-widget/main.tsx:107
+#: src/isomorphic/core/components/media-widget/main.tsx:224
+#: src/isomorphic/core/components/media-widget/main.tsx:282
+#: src/isomorphic/core/components/media-widget/main.tsx:304
+#: src/isomorphic/core/components/new-playlist-widget/main.tsx:74
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:79
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:134
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:174
+#: src/isomorphic/core/components/playlist-widget/main.tsx:83
+#: src/isomorphic/core/components/playlist-widget/main.tsx:124
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
 
@@ -70,45 +70,45 @@ msgstr "An unexpected error occurred"
 msgid "Broadcast playlists app 💽"
 msgstr "Broadcast playlists app 💽"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:35
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:35
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:36
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:35
+#: src/isomorphic/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:34
+#: src/isomorphic/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:34
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:35
+#: src/isomorphic/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:34
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:78
-#: src/client/core/components/media-widget/main.tsx:216
-#: src/client/core/components/media-widget/main.tsx:274
-#: src/client/core/components/new-playlist-widget/main.tsx:66
+#: src/isomorphic/core/components/edit-playlist-widget/main.tsx:78
+#: src/isomorphic/core/components/media-widget/main.tsx:216
+#: src/isomorphic/core/components/media-widget/main.tsx:274
+#: src/isomorphic/core/components/new-playlist-widget/main.tsx:66
 msgid "Conflicting input"
 msgstr "Conflicting input"
 
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:38
+#: src/isomorphic/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:37
 msgid "Create"
 msgstr "Create"
 
-#: src/client/core/components/list-playlists-widget/components/playlist-item/main.tsx:36
-#: src/client/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:51
-#: src/client/core/components/playlist-widget/main.tsx:183
+#: src/isomorphic/core/components/list-playlists-widget/components/playlist-item/main.tsx:36
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:51
+#: src/isomorphic/core/components/playlist-widget/main.tsx:182
 msgid "Delete"
 msgstr "Delete"
 
-#: src/client/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:50
-#: src/client/core/components/playlist-widget/components/binding-item/main.tsx:70
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:50
+#: src/isomorphic/core/components/playlist-widget/components/binding-item/main.tsx:70
 msgid "Download"
 msgstr "Download"
 
-#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:27
+#: src/isomorphic/core/components/playlist-widget/components/empty-notice/main.tsx:27
 msgid "Drag media here to add it"
 msgstr "Drag media here to add it"
 
-#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:25
+#: src/isomorphic/core/components/playlist-widget/components/empty-notice/main.tsx:25
 msgid "Drop to add it"
 msgstr "Drop to add it"
 
-#: src/client/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:49
-#: src/client/core/components/playlist-widget/main.tsx:174
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/components/media-item/main.tsx:49
+#: src/isomorphic/core/components/playlist-widget/main.tsx:173
 msgid "Edit"
 msgstr "Edit"
 
@@ -116,21 +116,21 @@ msgstr "Edit"
 msgid "Edit • {name} • Playlists"
 msgstr "Edit • {name} • Playlists"
 
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:43
+#: src/isomorphic/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:42
 msgid "Edit media"
 msgstr "Edit media"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:43
+#: src/isomorphic/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:42
 msgid "Edit playlist"
 msgstr "Edit playlist"
 
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:50
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:51
+#: src/isomorphic/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:49
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:50
 msgid "Enter media name"
 msgstr "Enter media name"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:50
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:50
+#: src/isomorphic/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:49
+#: src/isomorphic/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:49
 msgid "Enter playlist name"
 msgstr "Enter playlist name"
 
@@ -162,20 +162,20 @@ msgstr "Error 404"
 msgid "Example"
 msgstr "Example"
 
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:125
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:165
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:125
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:165
 msgid "Failed to add media to playlist, try again"
 msgstr "Failed to add media to playlist, try again"
 
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:70
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:70
 msgid "Failed to change media position, try again"
 msgstr "Failed to change media position, try again"
 
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:59
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:58
 msgid "File"
 msgstr "File"
 
-#: src/client/core/components/media-widget/main.tsx:247
+#: src/isomorphic/core/components/media-widget/main.tsx:247
 msgid "File is required"
 msgstr "File is required"
 
@@ -191,22 +191,22 @@ msgstr "Form"
 msgid "Home page"
 msgstr "Home page"
 
-#: src/client/core/components/media-widget/main.tsx:300
+#: src/isomorphic/core/components/media-widget/main.tsx:300
 msgid "Invalid file"
 msgstr "Invalid file"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:66
-#: src/client/core/components/edit-playlist-widget/main.tsx:105
-#: src/client/core/components/media-widget/components/edit-media-widget/main.tsx:40
-#: src/client/core/components/media-widget/components/upload-media-widget/main.tsx:36
-#: src/client/core/components/media-widget/main.tsx:195
-#: src/client/core/components/media-widget/main.tsx:246
-#: src/client/core/components/media-widget/main.tsx:261
-#: src/client/core/components/media-widget/main.tsx:299
-#: src/client/core/components/new-playlist-widget/main.tsx:54
-#: src/client/core/components/new-playlist-widget/main.tsx:92
 #: src/client/example/components/example-widget/main.tsx:40
 #: src/client/example/components/example-widget/main.tsx:61
+#: src/isomorphic/core/components/edit-playlist-widget/main.tsx:66
+#: src/isomorphic/core/components/edit-playlist-widget/main.tsx:105
+#: src/isomorphic/core/components/media-widget/components/edit-media-widget/main.tsx:40
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/main.tsx:36
+#: src/isomorphic/core/components/media-widget/main.tsx:195
+#: src/isomorphic/core/components/media-widget/main.tsx:246
+#: src/isomorphic/core/components/media-widget/main.tsx:261
+#: src/isomorphic/core/components/media-widget/main.tsx:299
+#: src/isomorphic/core/components/new-playlist-widget/main.tsx:54
+#: src/isomorphic/core/components/new-playlist-widget/main.tsx:92
 msgid "Invalid input"
 msgstr "Invalid input"
 
@@ -214,59 +214,59 @@ msgstr "Invalid input"
 msgid "Logout"
 msgstr "Logout"
 
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:56
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/main.tsx:55
 msgid "Media · {count}"
 msgstr "Media · {count}"
 
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:140
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:180
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:140
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:180
 msgid "Media added to playlist"
 msgstr "Media added to playlist"
 
-#: src/client/core/components/media-widget/main.tsx:101
+#: src/isomorphic/core/components/media-widget/main.tsx:101
 msgid "Media already deleted"
 msgstr "Media already deleted"
 
-#: src/client/core/components/playlist-widget/main.tsx:119
+#: src/isomorphic/core/components/playlist-widget/main.tsx:118
 msgid "Media already removed"
 msgstr "Media already removed"
 
-#: src/client/core/components/media-widget/main.tsx:112
+#: src/isomorphic/core/components/media-widget/main.tsx:112
 msgid "Media deleted"
 msgstr "Media deleted"
 
-#: src/client/core/components/media-widget/main.tsx:207
+#: src/isomorphic/core/components/media-widget/main.tsx:207
 msgid "Media no longer exists"
 msgstr "Media no longer exists"
 
-#: src/client/core/components/playlist-widget/components/move-monitor/main.tsx:85
+#: src/isomorphic/core/components/playlist-widget/components/move-monitor/main.tsx:85
 msgid "Media position changed"
 msgstr "Media position changed"
 
-#: src/client/core/components/playlist-widget/main.tsx:130
+#: src/isomorphic/core/components/playlist-widget/main.tsx:129
 msgid "Media removed"
 msgstr "Media removed"
 
-#: src/client/core/components/media-widget/main.tsx:187
+#: src/isomorphic/core/components/media-widget/main.tsx:187
 msgid "Media updated"
 msgstr "Media updated"
 
-#: src/client/core/components/media-widget/main.tsx:309
+#: src/isomorphic/core/components/media-widget/main.tsx:309
 msgid "Media uploaded"
 msgstr "Media uploaded"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:48
-#: src/client/core/components/list-playlists-widget/main.tsx:213
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:75
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:48
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:49
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:48
-#: src/client/core/components/playlist-widget/main.tsx:201
+#: src/isomorphic/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:47
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:212
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/main.tsx:74
+#: src/isomorphic/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:47
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:48
+#: src/isomorphic/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:47
+#: src/isomorphic/core/components/playlist-widget/main.tsx:200
 msgid "Name"
 msgstr "Name"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:176
-#: src/client/core/components/new-playlist-widget/main.tsx:102
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:175
+#: src/isomorphic/core/components/new-playlist-widget/main.tsx:102
 msgid "New playlist"
 msgstr "New playlist"
 
@@ -274,20 +274,20 @@ msgstr "New playlist"
 msgid "New playlist • Playlists"
 msgstr "New playlist • Playlists"
 
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:68
-#: src/client/core/components/playlist-widget/components/empty-notice/main.tsx:30
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/main.tsx:67
+#: src/isomorphic/core/components/playlist-widget/components/empty-notice/main.tsx:30
 msgid "No media"
 msgstr "No media"
 
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:64
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/main.tsx:63
 msgid "No media match the search"
 msgstr "No media match the search"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:206
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:205
 msgid "No playlists"
 msgstr "No playlists"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:202
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:201
 msgid "No playlists match the search"
 msgstr "No playlists match the search"
 
@@ -300,27 +300,27 @@ msgstr "Not Found • Playlists"
 msgid "Page not found"
 msgstr "Page not found"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:115
-#: src/client/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:43
-#: src/client/core/components/playlist-widget/main.tsx:187
+#: src/isomorphic/core/components/edit-playlist-widget/main.tsx:115
+#: src/isomorphic/core/components/new-playlist-widget/components/create-playlist-form/main.tsx:42
+#: src/isomorphic/core/components/playlist-widget/main.tsx:186
 msgid "Playlist"
 msgstr "Playlist"
 
-#: src/client/core/components/playlist-widget/main.tsx:192
+#: src/isomorphic/core/components/playlist-widget/main.tsx:191
 msgid "Playlist · {count}"
 msgstr "Playlist · {count}"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:100
-#: src/client/core/components/playlist-widget/main.tsx:76
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:99
+#: src/isomorphic/core/components/playlist-widget/main.tsx:75
 msgid "Playlist already deleted"
 msgstr "Playlist already deleted"
 
-#: src/client/core/components/new-playlist-widget/main.tsx:45
+#: src/isomorphic/core/components/new-playlist-widget/main.tsx:45
 msgid "Playlist created"
 msgstr "Playlist created"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:111
-#: src/client/core/components/playlist-widget/main.tsx:89
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:110
+#: src/isomorphic/core/components/playlist-widget/main.tsx:88
 msgid "Playlist deleted"
 msgstr "Playlist deleted"
 
@@ -332,22 +332,22 @@ msgstr "Playlist not found"
 msgid "Playlist not found • Playlists"
 msgstr "Playlist not found • Playlists"
 
-#: src/client/core/components/edit-playlist-widget/main.tsx:57
+#: src/isomorphic/core/components/edit-playlist-widget/main.tsx:57
 msgid "Playlist updated"
 msgstr "Playlist updated"
 
 #: src/app/(root)/(main)/playlists/page.tsx:21
 #: src/app/(root)/layout.tsx:45
-#: src/client/core/components/list-playlists-widget/main.tsx:179
-#: src/client/core/components/playlist-widget/main.tsx:166
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:178
+#: src/isomorphic/core/components/playlist-widget/main.tsx:165
 msgid "Playlists"
 msgstr "Playlists"
 
-#: src/client/core/components/list-playlists-widget/main.tsx:194
+#: src/isomorphic/core/components/list-playlists-widget/main.tsx:193
 msgid "Playlists · {count}"
 msgstr "Playlists · {count}"
 
-#: src/client/core/components/playlist-widget/components/binding-item/main.tsx:72
+#: src/isomorphic/core/components/playlist-widget/components/binding-item/main.tsx:72
 msgid "Remove from playlist"
 msgstr "Remove from playlist"
 
@@ -355,20 +355,20 @@ msgstr "Remove from playlist"
 msgid "Retry"
 msgstr "Retry"
 
-#: src/client/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:38
-#: src/client/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:38
+#: src/isomorphic/core/components/edit-playlist-widget/components/edit-playlist-form/main.tsx:37
+#: src/isomorphic/core/components/media-widget/components/edit-media-widget/components/edit-media-form/main.tsx:37
 msgid "Save"
 msgstr "Save"
 
-#: src/client/core/components/media-widget/components/display-media-widget/components/search-filter/main.tsx:24
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/components/search-filter/main.tsx:24
 msgid "Search media"
 msgstr "Search media"
 
-#: src/client/core/components/list-playlists-widget/components/search-filter/main.tsx:24
+#: src/isomorphic/core/components/list-playlists-widget/components/search-filter/main.tsx:24
 msgid "Search playlists"
 msgstr "Search playlists"
 
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:61
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:60
 msgid "Select media file"
 msgstr "Select media file"
 
@@ -384,12 +384,12 @@ msgstr "Submit"
 msgid "This page doesn't exist"
 msgstr "This page doesn't exist"
 
-#: src/client/core/components/media-widget/components/display-media-widget/main.tsx:45
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:39
+#: src/isomorphic/core/components/media-widget/components/display-media-widget/main.tsx:44
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:38
 msgid "Upload"
 msgstr "Upload"
 
-#: src/client/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:44
+#: src/isomorphic/core/components/media-widget/components/upload-media-widget/components/upload-media-form/main.tsx:43
 msgid "Upload media"
 msgstr "Upload media"
 
