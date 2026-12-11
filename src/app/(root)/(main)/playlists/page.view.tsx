@@ -3,7 +3,7 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import type { PageViewInput } from "../../../types";
 import type { Schemas } from "./schemas";
 
-import { ListPlaylistsWidget } from "../../../../client/core/components/list-playlists-widget";
+import { ListPlaylistsWidget } from "../../../../isomorphic/core/components/list-playlists-widget";
 import { orpcServerSideQueryClient } from "../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../server/query/lib/get-query-client";
 

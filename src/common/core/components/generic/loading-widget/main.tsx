@@ -4,7 +4,7 @@ import type { LoadingWidgetInput } from "./types";
 
 export function LoadingWidget(input: LoadingWidgetInput) {
   return (
-    <Center h="100%">
+    <Center flex={1}>
       <Loader {...input} />
     </Center>
   );
