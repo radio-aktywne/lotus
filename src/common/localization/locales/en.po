@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/(root)/(main)/playlists/[id]/page.tsx:42
+#: src/app/(root)/(main)/playlists/[id]/page.tsx:41
 msgid "{name} • Playlists"
 msgstr "{name} • Playlists"
 
@@ -66,7 +66,7 @@ msgstr "All apps"
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
 
-#: src/app/(root)/layout.tsx:39
+#: src/app/(root)/layout.tsx:38
 msgid "Broadcast playlists app 💽"
 msgstr "Broadcast playlists app 💽"
 
@@ -112,7 +112,7 @@ msgstr "Drop to add it"
 msgid "Edit"
 msgstr "Edit"
 
-#: src/app/(root)/(main)/playlists/[id]/edit/page.tsx:42
+#: src/app/(root)/(main)/playlists/[id]/edit/page.tsx:41
 msgid "Edit • {name} • Playlists"
 msgstr "Edit • {name} • Playlists"
 
@@ -270,7 +270,7 @@ msgstr "Name"
 msgid "New playlist"
 msgstr "New playlist"
 
-#: src/app/(root)/(main)/playlists/new/page.tsx:21
+#: src/app/(root)/(main)/playlists/new/page.tsx:20
 msgid "New playlist • Playlists"
 msgstr "New playlist • Playlists"
 
@@ -336,8 +336,8 @@ msgstr "Playlist not found • Playlists"
 msgid "Playlist updated"
 msgstr "Playlist updated"
 
-#: src/app/(root)/(main)/playlists/page.tsx:21
-#: src/app/(root)/layout.tsx:45
+#: src/app/(root)/(main)/playlists/page.tsx:20
+#: src/app/(root)/layout.tsx:44
 #: src/isomorphic/core/components/list-playlists-widget/main.tsx:178
 #: src/isomorphic/core/components/playlist-widget/main.tsx:165
 msgid "Playlists"

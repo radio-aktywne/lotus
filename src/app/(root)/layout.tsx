@@ -17,7 +17,6 @@ import { ThemeScript } from "../../common/theme/components/theme-script";
 import { HistoryProvider } from "../../isomorphic/generic/components/history-provider";
 import { IdentityProvider } from "../../isomorphic/identity/components/identity-provider";
 import { LocalizationProvider } from "../../isomorphic/localization/components/localization-provider";
-import { Metadata } from "../../isomorphic/metadata/components/metadata";
 import { MetadataProvider } from "../../isomorphic/metadata/components/metadata-provider";
 import { QueryProvider } from "../../isomorphic/query/components/query-provider";
 import { RoutingProvider } from "../../isomorphic/routing/components/routing-provider";
@@ -113,10 +112,6 @@ export default async function RootLayout({
                         primaryShade={constants.colors.primary.shade}
                       >
                         <IdentityProvider user={identity.user}>
-                          <Metadata
-                            description={await getDescription()}
-                            title={await getTitle()}
-                          />
                           <RootLayoutView>{children}</RootLayoutView>
                         </IdentityProvider>
                       </ThemeProvider>

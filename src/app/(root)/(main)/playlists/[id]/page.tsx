@@ -10,7 +10,6 @@ import type {
 import type { Keys } from "./types";
 
 import { isOrpcDefinedError } from "../../../../../common/orpc/lib/is-orpc-defined-error";
-import { Metadata } from "../../../../../isomorphic/metadata/components/metadata";
 import { Authenticated } from "../../../../../server/access/components/authenticated";
 import { createMetadata } from "../../../../../server/metadata/lib/create-metadata";
 import { orpcServerSideQueryClient } from "../../../../../server/orpc/vars/clients";
@@ -61,7 +60,6 @@ export default async function PlaylistsIdPage({
 
   return (
     <Authenticated>
-      <Metadata title={await getTitle({ pathParameters: pathParameters })} />
       <PlaylistsIdPageView pathParameters={pathParameters} />
     </Authenticated>
   );
