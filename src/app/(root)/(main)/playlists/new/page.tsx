@@ -9,7 +9,6 @@ import type {
 import type { Schemas } from "./schemas";
 import type { Keys } from "./types";
 
-import { Metadata } from "../../../../../isomorphic/metadata/components/metadata";
 import { Authenticated } from "../../../../../server/access/components/authenticated";
 import { createMetadata } from "../../../../../server/metadata/lib/create-metadata";
 import { PlaylistsNewPageView } from "./page.view";
@@ -38,7 +37,6 @@ export default async function PlaylistsNewPage({}: PageInput<
 
   return (
     <Authenticated>
-      <Metadata title={await getTitle({})} />
       <PlaylistsNewPageView />
     </Authenticated>
   );
